@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "playwright>=1.40"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

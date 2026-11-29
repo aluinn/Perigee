@@ -93,7 +93,7 @@ export function PredictionChart() {
         Fitted ballistic coefficient {f(sat.bc, 4)} m²/kg (±{f(m.bc_rel_sigma != null ? m.bc_rel_sigma! * 100 : null, 1)}%).
         Altitude change over 10–14 May: observed {f(m.obs_storm_drop_km)} km, model {f(m.pred_storm_drop_km)} km.
         The narrow band is the statistical fit uncertainty; it is far smaller than the real error, which is why the wider empirical band
-        (80% interval of observed ÷ predicted change across {data.emp?.n} satellites at +{data.emp?.horizon_days} days) is also shown.
+        (80% interval of observed ÷ predicted altitude change over 10–14 May, across {data.emp?.n} satellites) is also shown.
       </p>
     </div>
   );

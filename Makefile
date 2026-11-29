@@ -17,5 +17,5 @@ web-install:
 web-build:
 	cd web && npm run build
 
-reproduce:  ## re-run the full pipeline from cached data (filled in from Phase 1 on)
-	@echo "Pipeline not built yet (Phase 0 scaffold)."
+reproduce:  ## re-run the pipeline from cached data (Phase 1 so far)
+	cd analysis && .venv/bin/python -m perigee.phase1

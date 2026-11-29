@@ -79,3 +79,24 @@ def may2024_sample(st: SpaceTrack, n_per_cell: int = 10, seed: int = 20240510) -
     sat["NORAD_CAT_ID"] = sat["NORAD_CAT_ID"].astype(int)
     sample = sample.merge(sat[["NORAD_CAT_ID", "LAUNCH", "DECAY"]], on="NORAD_CAT_ID", how="left")
     return sample, pd.DataFrame(log)
+
+
+def main() -> None:
+    """Rebuild the committed satellite lists (cached Space-Track queries; needs credentials only on first run)."""
+    import json
+    from pathlib import Path
+
+    d = Path(__file__).resolve().parents[2] / "data" / "derived"
+    st = SpaceTrack()
+    feb = feb2022_batch(st)
+    feb = feb[feb.OBJECT_TYPE == "PAYLOAD"][["NORAD_CAT_ID", "INTLDES", "SATNAME", "LAUNCH", "DECAY"]].rename(columns={"SATNAME": "name"})
+    may, log = may2024_sample(st)
+    feb.to_csv(d / "satlist_feb2022.csv", index=False)
+    may.drop(columns=["BSTAR"]).to_csv(d / "satlist_may2024.csv", index=False)
+    log.to_csv(d / "satlist_may2024_exclusions.csv", index=False)
+    json.dump(MAY2024_RULE, open(d / "satlist_may2024_rule.json", "w"), indent=2)
+    print(f"Feb 2022: {len(feb)} payloads | May 2024 sample: {len(may)} | logged exclusions: {len(log)}")
+
+
+if __name__ == "__main__":
+    main()

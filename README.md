@@ -145,6 +145,7 @@ BC = C_d A / m (m²/kg) is an *effective* ballistic coefficient; it absorbs drag
 | [GFZ Potsdam Kp/ap/F10.7 file](https://kp.gfz-potsdam.de) | Kp, ap, daily Ap, F10.7 | CC BY 4.0. Cite: Matzka, J., Stolle, C., Yamazaki, Y., Bronkalla, O., Morschhauser, A. (2021), *The geomagnetic Kp index and derived indices of geomagnetic activity*, Space Weather, [doi:10.1029/2020SW002641](https://doi.org/10.1029/2020SW002641). F10.7 from DRAO / Natural Resources Canada (Tapping 2013). |
 | [`sgp4`](https://pypi.org/project/sgp4/) 2.27 | SGP4 elements | open source |
 | [`pymsis`](https://github.com/SWxTREC/pymsis) 0.13 | MSIS 2.1 and NRLMSISE-00 | open source |
+| [Natural Earth](https://www.naturalearthdata.com) 1:50m land, via the [`world-atlas`](https://github.com/topojson/world-atlas) package | coastlines on the 3D globe (Earth rotation and Sun direction are computed from the date) | Natural Earth is public domain; `world-atlas` is ISC-licensed |
 
 Methods and papers:
 

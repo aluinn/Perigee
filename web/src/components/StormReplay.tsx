@@ -19,7 +19,7 @@ export function StormReplay() {
     if (!playing) { last.current = null; return; }
     let raf = 0;
     const step = (now: number) => {
-      if (last.current != null) setHour((h) => { const n = h + ((now - last.current!) / 1000) * 8; return n >= H_END ? 0 : n; });  // 8 data-hours / s
+      if (last.current != null) setHour((h) => { const n = h + ((now - last.current!) / 1000) * 3; return n >= H_END ? 0 : n; });  // 3 data-hours / s (Earth turns 45 deg per second)
       last.current = now; raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
@@ -43,7 +43,7 @@ export function StormReplay() {
 
   return (
     <div ref={ref}>
-      <Earth3D sats={data.sats} hour={hour} height={width < 560 ? 320 : 430} />
+      <Earth3D sats={data.sats} hour={hour} t0={data.t0} height={width < 560 ? 320 : 430} />
       <div className="row small" style={{ margin: ".6rem 0 .2rem", justifyContent: "space-between" }}>
         <strong>{fmtDateTime(tNow)}</strong>
         <span style={{ color: info.kp != null && info.kp >= 5 ? "var(--orange)" : "var(--text-2)" }}>
@@ -62,7 +62,7 @@ export function StormReplay() {
         <span><i style={{ background: "var(--storm)", height: 8, width: 8, borderRadius: 1 }} />Kp ≥ 5</span>
       </div>
       <p className="small muted" style={{ marginTop: ".6rem" }}>
-        Orbit heights are exaggerated 8× so they are visible; markers spin for effect only. <strong>No public TLEs exist before 5 Feb 16:10 UTC</strong> (lost
+        Land is Natural Earth; the Earth’s rotation and the day/night line are computed from the clock above. Orbit heights are exaggerated 8× so they are visible; markers spin for effect only. <strong>No public TLEs exist before 5 Feb 16:10 UTC</strong> (lost
         satellites) or 8 Feb 18:00 UTC (survivors), so earlier frames are empty because the data is, not because of a bug. About 32 of the ~38 lost
         satellites were never catalogued and are not shown.
       </p>

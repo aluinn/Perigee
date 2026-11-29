@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { FebData } from "@/lib/types";
 import { useJson, useWidth } from "@/lib/useJson";
 import { fmtDateTime, hoursToDate } from "@/lib/scale";
-import { Earth3D } from "./Earth3D";
+import { Earth3D, EXAG } from "./Earth3D";
 import { FebChart } from "./FebChart";
 
 const H_END = 13 * 24;      // replay from 3 Feb 18:00 to 16 Feb 18:00 UTC
@@ -62,7 +62,7 @@ export function StormReplay() {
         <span><i style={{ background: "var(--storm)", height: 8, width: 8, borderRadius: 1 }} />Kp ≥ 5</span>
       </div>
       <p className="small muted" style={{ marginTop: ".6rem" }}>
-        Land is Natural Earth; the Earth’s rotation and the day/night line are computed from the clock above. Orbit heights are exaggerated 8× so they are visible; markers spin for effect only. <strong>No public TLEs exist before 5 Feb 16:10 UTC</strong> (lost
+        Land is Natural Earth; the Earth’s rotation and the day/night line are computed from the clock above. Orbit heights are exaggerated {EXAG}× so they are visible; markers spin for effect only. <strong>No public TLEs exist before 5 Feb 16:10 UTC</strong> (lost
         satellites) or 8 Feb 18:00 UTC (survivors), so earlier frames are empty because the data is, not because of a bug. About 32 of the ~38 lost
         satellites were never catalogued and are not shown.
       </p>

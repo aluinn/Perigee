@@ -6,7 +6,7 @@ import { feature } from "topojson-client";
 import type { FebSat } from "@/lib/types";
 import { gmstRad, sunEci } from "@/lib/astro";
 
-const EXAG = 8;                                 // altitude exaggeration so a 300 km orbit is visible
+export const EXAG = 3;                          // altitude exaggeration (1 = true scale, where a 300 km orbit hugs the surface)
 const R = (alt: number) => 1 + (alt / 6378) * EXAG;
 
 function altAt(s: FebSat, h: number): number | null {

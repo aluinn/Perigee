@@ -43,7 +43,10 @@ table { font-size: .8rem; }
 button, select, input[type=range] { font: inherit; }
 button, select {
   background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .45rem .8rem; cursor: pointer;
+  transition: background .15s, border-color .15s;
 }
+button:hover, select:hover { border-color: #3a4a69; background: #1c2842; }
+button:active { transform: translateY(1px); }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 input[type=range] { width: 100%; accent-color: var(--blue); }
 .row { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
@@ -52,3 +55,25 @@ input[type=range] { width: 100%; accent-color: var(--blue); }
 footer { padding: 2rem 0 3rem; color: var(--text-2); font-size: .85rem; border-top: 1px solid var(--border); }
 canvas { display: block; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* ---- chart controls ---- */
+.controls { display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; align-items: flex-end; margin-bottom: .8rem; }
+.field { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.selectwrap { position: relative; }
+.selectwrap::after {
+  content: ""; position: absolute; right: .85rem; top: 50%; width: .5rem; height: .5rem; margin-top: -.38rem; pointer-events: none;
+  border-right: 2px solid var(--text-2); border-bottom: 2px solid var(--text-2); transform: rotate(45deg);
+}
+.select {
+  appearance: none; -webkit-appearance: none; min-height: 42px; min-width: 260px; max-width: 100%;
+  padding: .5rem 2.4rem .5rem .9rem; font-weight: 500; background: var(--surface-2);
+}
+.select:focus-visible { border-color: var(--blue); }
+.segmented { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+.segmented button { border: 0; background: transparent; color: var(--text-2); padding: .45rem .9rem; min-height: 36px; border-radius: 7px; font-weight: 500; }
+.segmented button:hover { background: var(--surface-2); color: var(--text); }
+.segmented button[aria-pressed="true"] { background: var(--blue); color: #06111f; font-weight: 600; }
+.segmented button[aria-pressed="true"]:hover { background: var(--blue); }
+.primary { background: var(--blue); color: #06111f; border-color: var(--blue); font-weight: 600; }
+.primary:hover { background: #4a9bf0; border-color: #4a9bf0; }
+@media (max-width: 560px) { .select { min-width: 0; width: 100%; } .field, .selectwrap { width: 100%; } .segmented { width: 100%; } .segmented button { flex: 1; padding: .45rem .4rem; } }

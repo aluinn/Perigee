@@ -31,7 +31,7 @@ export function KpStrip(props: {
         return <rect key={i} x={X(h)} y={Y(v)} width={bw} height={Math.max(0, Y(0) - Y(v))} fill={v >= 5 ? "var(--storm)" : "#5b6b86"} />;
       })}
       {showAxis && dayTicks.map((h) => (
-        <text key={h} x={X(h)} y={height - 6} fill="var(--text-2)" fontSize="10" textAnchor="middle">{fmtDay(hoursToDate(t0, h))}</text>
+        <text key={h} x={X(h)} y={height - 6} fill="var(--text-2)" fontSize="10" textAnchor={X(h) > width - 26 ? "end" : "middle"}>{fmtDay(hoursToDate(t0, h))}</text>
       ))}
       {cursorH != null && cursorH >= h0 && cursorH <= h1 && <line x1={X(cursorH)} x2={X(cursorH)} y1={top} y2={height - bottom} stroke="var(--text)" strokeWidth="1.5" />}
     </svg>

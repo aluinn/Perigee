@@ -52,7 +52,7 @@ export function StormReplay() {
         <span className="muted">{info.tracked === 0 ? "no TLEs published yet" : `${info.tracked} tracked, ${info.lostGone} re-entered`}</span>
       </div>
       <div className="row" style={{ margin: ".3rem 0" }}>
-        <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause replay" : "Play replay"} style={{ minWidth: 84 }}>{playing ? "Pause" : "Play"}</button>
+        <button className="primary" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause replay" : "Play replay"} style={{ minWidth: 84, minHeight: 38 }}>{playing ? "Pause" : "Play"}</button>
         <input type="range" min={0} max={H_END} step={0.5} value={hour} onChange={(e) => { setHour(+e.target.value); setPlaying(false); }} aria-label="Time scrubber" />
       </div>
       <FebChart data={data} width={width} cursorH={hour} h1={H_END} />

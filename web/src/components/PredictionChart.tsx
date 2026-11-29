@@ -58,12 +58,26 @@ export function PredictionChart() {
 
   return (
     <div ref={ref}>
-      <div className="row" style={{ marginBottom: ".6rem" }}>
-        <label className="small muted" htmlFor="satsel">Satellite</label>
-        <select id="satsel" value={sat.id} onChange={(e) => setId(+e.target.value)} style={{ maxWidth: "100%" }}>
-          {data.sats.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.id}), {s.band} km</option>)}
-        </select>
-        <button onClick={() => setRel((r) => !r)} aria-pressed={rel}>{rel ? "Showing change since 10 May" : "Showing absolute altitude"}</button>
+      <div className="controls">
+        <div className="field">
+          <label className="small muted" htmlFor="satsel">Satellite</label>
+          <div className="selectwrap">
+            <select id="satsel" className="select" value={sat.id} onChange={(e) => setId(+e.target.value)}>
+              {Array.from(new Set(data.sats.map((x) => x.band))).map((band) => (
+                <optgroup key={band} label={`${band} km`}>
+                  {data.sats.filter((x) => x.band === band).map((x) => <option key={x.id} value={x.id}>{x.name} · {x.id}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div className="field">
+          <span className="small muted" id="viewlabel">View</span>
+          <div className="segmented" role="group" aria-labelledby="viewlabel">
+            <button type="button" aria-pressed={rel} onClick={() => setRel(true)}>Change since 10 May</button>
+            <button type="button" aria-pressed={!rel} onClick={() => setRel(false)}>Absolute altitude</button>
+          </div>
+        </div>
       </div>
       <svg width={width} height={height} role="img" aria-label={`Observed and predicted altitude of ${sat.name}`} style={{ display: "block" }}>
         {ticks(lo, hi, 5).map((v) => (

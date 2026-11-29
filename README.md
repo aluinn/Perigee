@@ -233,4 +233,4 @@ Perigee/
 
 **License:** [MIT](LICENSE), © 2026 Aluinn McDonald. The MIT license covers the **code and derived results only**. The underlying data remains subject to the original providers' terms (Space-Track, CelesTrak, NOAA, GFZ). Raw Space-Track TLEs are intentionally not included.
 
-**Contact:** [GitHub @aluinn](https://github.com/aluinn) · X: *(add handle)* · Email: *(add address)*
+**Contact:** [GitHub @aluinn](https://github.com/aluinn) · [X @notaluinn](https://x.com/notaluinn) · Email: [aluinnmcdonald@gmail.com](mailto:aluinnmcdonald@gmail.com)

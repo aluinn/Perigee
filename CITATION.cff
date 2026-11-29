@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Perigee: predicting satellite decay during geomagnetic storms"
+type: software
+authors:
+  - family-names: McDonald
+    given-names: Aluinn
+repository-code: "https://github.com/aluinn/Perigee"
+url: "https://github.com/aluinn/Perigee"
+license: MIT
+version: 0.1.0
+date-released: "2026-11-29"
+abstract: >-
+  How well can public data predict orbital decay of LEO satellites during
+  geomagnetic storms, and where does the model fail? Backtests on the
+  February 2022 Starlink loss and the May 2024 superstorm.

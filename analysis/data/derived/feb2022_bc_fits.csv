@@ -1,0 +1,7 @@
+NORAD_CAT_ID,n_tles_used,bc_m2_kg,bc_sigma,fit_rms_km,first_tle,first_alt_km,last_tle,dof,note
+51456,7,,,42.194027080628906,2022-02-05 19:00:34.470432,232.57313753091057,2022-02-06 14:12:31.349664,5.0,REJECTED: fit RMS 42 km > 2.0 km gate (TLEs inconsistent with drag-only decay)
+51457,1,,,,,,,,<6 usable TLEs: no fit
+51458,1,,,,,,,,<6 usable TLEs: no fit
+51459,2,,,,,,,,<6 usable TLEs: no fit
+51466,2,,,,,,,,<6 usable TLEs: no fit
+51470,20,0.01685966561581093,0.00015987361177509986,0.7382241811651604,2022-02-08 09:27:57.525120,221.88780187968496,2022-02-12 15:46:47.453088,18.0,post-hoc fit (not a prediction)

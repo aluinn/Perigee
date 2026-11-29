@@ -53,7 +53,7 @@ def load_all(st: SpaceTrack) -> dict[str, pd.DataFrame]:
         df = pd.concat(frames, ignore_index=True)
         df["case"] = case
         keep = ["case", "NORAD_CAT_ID", "OBJECT_NAME", "epoch", "sma_km", "alt_km", "perigee_alt_km",
-                "ECCENTRICITY", "INCLINATION", "BSTAR", "MEAN_MOTION_DOT", "f_duplicate_epoch", "f_high_ecc",
+                "ECCENTRICITY", "INCLINATION", "RA_OF_ASC_NODE", "BSTAR", "MEAN_MOTION_DOT", "f_duplicate_epoch", "f_high_ecc",
                 "f_low_alt", "f_outlier", "f_raise", "f_gap", "gap_days_before", "use"]
         df[keep].to_csv(CLEAN_DIR / f"{case}.csv", index=False)
         out[case] = df

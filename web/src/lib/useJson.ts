@@ -15,17 +15,18 @@ export function useJson<T>(path: string): { data: T | null; error: string | null
   return { data, error };
 }
 
-import { useCallback, useRef } from "react";
-/** Width of an element, kept up to date by ResizeObserver (so SVG text stays legible on phones). */
-export function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [w, setW] = useState(640);
-  const measure = useCallback(() => { if (ref.current) setW(Math.max(280, ref.current.clientWidth)); }, []);
+/** Width of an element, kept current by ResizeObserver. Uses a callback ref so it also works when the
+ *  element only mounts later (e.g. after data has loaded), so SVG text stays legible on phones. */
+export function useWidth(): [(el: HTMLDivElement | null) => void, number] {
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const [w, setW] = useState(320);
   useEffect(() => {
+    if (!el) return;
+    const measure = () => setW(Math.max(280, el.clientWidth));
     measure();
     const ro = new ResizeObserver(measure);
-    if (ref.current) ro.observe(ref.current);
+    ro.observe(el);
     return () => ro.disconnect();
-  }, [measure]);
-  return [ref, w];
+  }, [el]);
+  return [setEl, w];
 }

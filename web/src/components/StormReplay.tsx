@@ -10,7 +10,7 @@ const H_END = 13 * 24;      // replay from 3 Feb 18:00 to 16 Feb 18:00 UTC
 
 export function StormReplay() {
   const { data, error } = useJson<FebData>("/data/feb2022.json");
-  const [hour, setHour] = useState(40);          // start near the first TLEs
+  const [hour, setHour] = useState(124);         // 8 Feb 22:00 UTC: survivors have just appeared, lost satellites still in orbit
   const [playing, setPlaying] = useState(false);
   const [ref, width] = useWidth();
   const last = useRef<number | null>(null);

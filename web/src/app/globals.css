@@ -36,8 +36,10 @@ section { padding: 2.6rem 0; border-top: 1px solid var(--border); }
 table { border-collapse: collapse; width: 100%; font-size: .85rem; }
 th, td { padding: .4rem .5rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }
-th { color: var(--text-2); font-weight: 600; cursor: default; }
+th { color: var(--text-2); font-weight: 600; cursor: default; white-space: normal; vertical-align: bottom; line-height: 1.25; }
+table { font-size: .8rem; }
 .tablewrap { overflow-x: auto; }
+.tablewrap table { min-width: 620px; }
 button, select, input[type=range] { font: inherit; }
 button, select {
   background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .45rem .8rem; cursor: pointer;

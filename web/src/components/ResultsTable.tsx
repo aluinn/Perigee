@@ -11,7 +11,7 @@ export function ResultsTable() {
     <div className="tablewrap" role="region" aria-label="Per-satellite results" tabIndex={0}>
       <table>
         <thead>
-          <tr><th>Satellite</th><th>Band (km)</th><th>BC (m²/kg)</th><th>Storm drop obs (km)</th><th>Storm drop model (km)</th><th>Err +3 d (km)</th><th>Err +10 d (km)</th><th>Err +30 d (km)</th><th>Decay err (days)</th></tr>
+          <tr><th>Satellite</th><th>Band km</th><th>BC m²/kg</th><th>Storm drop obs km</th><th>Storm drop model km</th><th>Err +3 d km</th><th>Err +10 d km</th><th>Err +30 d km</th><th>Decay err days</th></tr>
         </thead>
         <tbody>
           {data.sats.map((s) => (

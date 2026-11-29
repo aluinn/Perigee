@@ -1,0 +1,22 @@
+{
+  "snapshot_window_utc": "2024-05-08 to 2024-05-09 (the two days before the storm)",
+  "pool": "SATCAT OBJECT_TYPE=PAYLOAD with a TLE in the window, mean motion 14.8-16.0 rev/day",
+  "exclusions": "eccentricity > 0.01 (altitude ill-defined); launched in 2024 (too new, still orbit-raising)",
+  "altitude": "mean altitude = a - 6378.137 km, a from mean motion (Kepler's 3rd law), latest TLE in window",
+  "bands_km": [
+    [
+      350,
+      450
+    ],
+    [
+      450,
+      550
+    ],
+    [
+      550,
+      650
+    ]
+  ],
+  "strata": "Starlink vs non-Starlink (Starlinks manoeuvre constantly; other payloads mostly do not)",
+  "draw": "up to 10 per band per stratum, random.Random(20240510) over NORAD ID sorted ascending"
+}

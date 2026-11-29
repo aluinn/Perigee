@@ -10,7 +10,15 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Aluinn McDonald" }]
 # Dependencies are added phase by phase, after checking current versions.
-dependencies = []
+dependencies = [
+  "sgp4>=2.27",
+  "pymsis>=0.13",
+  "requests>=2.31",
+  "python-dotenv>=1.0",
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+]
 
 [project.optional-dependencies]
 dev = ["pytest"]
